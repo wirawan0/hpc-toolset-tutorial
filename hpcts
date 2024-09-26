@@ -9,8 +9,11 @@ log_warn() {
 }
 
 start() {
+    # HACK: prevent the containers from being gratituously updated!
+    if [ "x${HPCTS_PULL_REPO-no}" = xyes ]; then
     log_info "Fetching latest HPC Toolset Images.."
     docker compose pull
+    fi
 
     log_info "Starting HPC Toolset Cluster.."
     docker compose up -d --no-build
