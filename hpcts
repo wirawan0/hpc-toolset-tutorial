@@ -10,7 +10,7 @@ log_warn() {
 
 start() {
     # HACK: prevent the containers from being gratituously updated!
-    if [ "x${HPCTS_PULL_REPO-no}" = xyes ]; then
+    if [ "x${HPCTS_PULL_REPO-yes}" = xyes ]; then
     log_info "Fetching latest HPC Toolset Images.."
     docker compose pull
     fi
